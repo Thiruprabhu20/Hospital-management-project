@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healix · Hospital Management System</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="hospital-brand">
+                <h1>
+                    <i class="fas fa-hospital"></i>
+                    Healix
+                </h1>
+                <div class="sub">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Doctor appointments · integrated management</span>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <div class="badge-icon">
+                    <i class="fas fa-bell"></i>
+                    <span>3 reminders</span>
+                </div>
+                <div class="badge-icon">
+                    <i class="fas fa-user-md"></i>
+                    <span>12 doctors online</span>
+                </div>
+                <div class="badge-icon">
+                    <i class="fas fa-clock"></i>
+                    <span>Feb 19, 2026</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout: Sidebar + Appointment Area -->
+        <div class="main-layout">
+            <!-- Side Panel - Doctors on Duty -->
+            <aside class="side-panel">
+                <div class="panel-title">
+                    <i class="fas fa-stethoscope"></i> ON DUTY · FEB 19
+                </div>
+                <div class="doctor-list" id="doctorList">
+                    <!-- Doctors will be loaded dynamically via JS -->
+                </div>
+                <div style="margin-top: 2rem;">
+                    <div class="panel-title" style="margin-bottom: 1rem;">
+                        <i class="fas fa-building"></i> DEPARTMENTS
+                    </div>
+                    <ul class="department-list" id="departmentList">
+                        <!-- Departments will be loaded dynamically -->
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Appointment Area -->
+            <main class="appointment-area">
+                <!-- Date Bar -->
+                <div class="date-bar">
+                    <div class="date-range">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Thursday, February 19, 2026 · Week 8</span>
+                    </div>
+                    <button class="new-appointment-btn" id="newAppointmentBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        New Appointment
+                    </button>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalAppointments">24</h3>
+                            <p>Today's appointments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="availableDoctors">8</h3>
+                            <p>Available doctors</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="pendingAppointments">6</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedAppointments">18</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Header -->
+                <div class="appointments-header">
+                    <h2><i class="fas fa-list-check"></i> Today's schedule</h2>
+                    <div class="filter-tabs">
+                        <span class="filter-tab active" data-filter="all">All</span>
+                        <span class="filter-tab" data-filter="pending">Pending</span>
+                        <span class="filter-tab" data-filter="completed">Completed</span>
+                        <span class="filter-tab" data-filter="cancelled">Cancelled</span>
+                    </div>
+                </div>
+
+                <!-- Appointments Table -->
+                <div class="table-container">
+                    <table class="appointments-table" id="appointmentsTable">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsBody">
+                            <!-- Appointments will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No appointments message (hidden by default) -->
+                <div class="no-appointments" id="noAppointmentsMsg" style="display: none;">
+                    <i class="fas fa-calendar-times"></i>
+                    <p>No appointments found for the selected filter</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be loaded dynamically -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
